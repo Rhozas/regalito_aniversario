@@ -31,15 +31,13 @@ const canciones = [
     "canciones/01.mp3",
     "canciones/02.mp3",
     "canciones/03.mp3",
-    "canciones/04.mp3",
-    "canciones/05.mp3"
+    "canciones/04.mp3"
 ];
 
 const nombres = [
     "Reloj Ingrato",
-    "San Lucas",
-    "Pálida Luna",
     "Amor Completo",
+    "Pálida Luna",
     "Bonus Track"
 ];
 
