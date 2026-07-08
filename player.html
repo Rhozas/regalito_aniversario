@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reproductor ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1 class="tituloApp">Nuestro Álbum ❤️</h1>
+
+<div class="layout">
+
+    <!-- IZQUIERDA: canciones -->
+    <div class="lista">
+
+        <h3>Canciones</h3>
+
+        <ul>
+            <li onclick="cambiarCancion(0)">Reloj Ingrato</li>
+            <li onclick="cambiarCancion(1)">San lucas</li>
+            <li onclick="cambiarCancion(2)">Palida luna</li>
+        </ul>
+
+    </div>
+
+    <!-- DERECHA: vinilo -->
+    <div class="reproductor">
+
+        <div class="vinilo">
+            <img id="disco" src="img/vinilo.png">
+        </div>
+
+        <h3 id="titulo">Nuestras Canciones</h3>
+
+        <audio id="audio" src="canciones/01.mp3"></audio>
+
+        <div class="controles">
+
+            <button onclick="anterior()">⏮</button>
+            <button onclick="playPause()">▶</button>
+            <button onclick="siguiente()">⏭</button>
+
+        </div>
+
+        <input id="barra" type="range" min="0" max="100" value="0">
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

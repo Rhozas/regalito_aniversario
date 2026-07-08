@@ -1,0 +1,320 @@
+/* ==========================================================================
+   1. RESET Y CONFIGURACIÓN GENERAL
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #2d223d; /* Tu hermoso color morado oscuro */
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. CONTROL DE PANTALLAS (Sincronizado con script.js)
+   ========================================================================== */
+
+/* Asegura que tanto la intro como el sobre se centren vertical y horizontalmente */
+#pantalla1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#pantalla2 {
+    width: 100%;
+    max-width: 1100px;
+    padding: 20px;
+}
+
+/* Modificación de tu clase .oculto original para que no interfiera con JS */
+.oculto {
+    display: none !important;
+}
+
+/* ==========================================================================
+   3. PRIMERA PÁGINA: BIENVENIDA (.inicio / .sobre)
+   ========================================================================== */
+.inicio {
+    width: 100%;
+    max-width: 650px; 
+    text-align: center;
+    background: #2d223d;
+    padding: 50px 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+/* Ajuste para que el sobre se vea impecable y no se deforme en ninguna pantalla */
+.sobre {
+    width: 100%;
+    max-width: 500px;
+    background: #d1b6fa;
+    padding: 50px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+.sobre p {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #2d223d; /* Texto oscuro para contrastar con el fondo lila */
+}
+
+.sobre h2 {
+    margin: 20px 0;
+    color: #2d223d; /* Título oscuro para el sobre */
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem); /* Se adapta dinámicamente al celular y PC */
+    color: #f2f2f2;
+}
+
+h2 {
+    margin-top: 20px;
+    font-size: 30px;
+    color: #f2f2f2;
+}
+
+p {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #f2f2f2;
+}
+
+button {
+    margin-top: 40px;
+    padding: 18px 45px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    background: #c97b84;
+    color: white;
+    transition: transform 0.3s ease; /* Corregido: sintaxis de transición */
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   4. SEGUNDA PÁGINA: DISEÑO PARA PC (Por defecto)
+   ========================================================================== */
+
+/* TITULO ARRIBA IZQUIERDA */
+.tituloApp {
+    text-align: left; /* En PC se alinea a la izquierda */
+    margin: 20px 0 30px 30px;
+    color: #f2f2f2;
+    font-size: 36px;
+}
+
+/* LAYOUT GENERAL HORIZONTAL */
+.layout {
+    display: flex;
+    gap: 60px;
+    padding: 0 30px;
+    align-items: flex-start;
+}
+
+/* LISTA IZQUIERDA */
+.lista {
+    width: 350px;
+}
+
+.lista h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #f2f2f2;
+    border-bottom: 2px solid #c97b84;
+    padding-bottom: 8px;
+}
+
+.lista ul {
+    list-style: none;
+}
+
+.lista li {
+    padding: 15px 12px;
+    border-bottom: 1px solid #443459;
+    cursor: pointer;
+    font-size: 18px;
+    color: #f2f2f2;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.lista li:hover {
+    background: #d1b6fa;
+    color: #2d223d;
+}
+
+/* ESTILO PARA LA CANCIÓN SELECCIONADA (Spotify Style) */
+.lista li.activa {
+    background: #c97b84;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(199, 123, 132, 0.3);
+}
+
+/* REPRODUCTOR DERECHA */
+.reproductor {
+    flex: 1;
+    text-align: center;
+    background: #36294a;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* VINILO */
+.vinilo img {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* ANIMACIÓN DE GIRO */
+.girando {
+    animation: girar 8s linear infinite;
+}
+
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* TITULO CANCIÓN */
+.reproductor h3 {
+    font-size: 24px;
+    margin: 25px 0 15px 0;
+    color: #f2f2f2;
+}
+
+/* CONTROLES */
+.controles {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.controles button {
+    margin-top: 0;
+    padding: 12px 25px;
+    background: #443459;
+    font-size: 22px;
+}
+
+.controles button:hover {
+    background: #c97b84;
+}
+
+/* BARRA DE PROGRESO */
+#barra {
+    width: 80%;
+    margin-top: 25px;
+    accent-color: #c97b84; /* Hace que la barra combine con tus botones */
+    cursor: pointer;
+}
+
+
+/* ==========================================================================
+   5. DISEÑO EXCLUSIVO PARA CELULAR (Responsive @media)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start; /* Permite scroll vertical fluido */
+    }
+
+    /* Modificación del layout de la página entera */
+    .layout {
+        flex-direction: column; /* Cambiado de 'colum' a 'column' */
+        align-items: center;   /* Cambiado de 'item' a 'items' */
+        gap: 30px;
+        padding: 15px;
+        width: 100%;
+    }
+    
+    .tituloApp {
+        text-align: center;
+        margin: 25px 0 10px 0;
+        font-size: 28px;
+    }
+    
+    /* Reordenamiento del reproductor usando Flexbox */
+    .reproductor {
+        width: 100%;
+        padding: 25px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        order: 1; /* ¡Pasa arriba de la lista! */
+    }
+
+    /* Forzamos el orden interno exacto que pediste en celular */
+    .vinilo {
+        order: 1; /* 1. Vinilo centrado */
+    }
+    
+    .vinilo img {
+        width: 220px; /* Reducido un poco para pantallas pequeñas */
+        height: 220px;
+    }
+
+    .reproductor h3 {
+        font-size: 20px;
+        margin: 20px 0 10px 0;
+        order: 2; /* 2. Nombre de la canción */
+    }
+
+    #barra {
+        width: 100%; /* Corregido '90&' a 100% para ocupar todo el ancho */
+        margin-top: 15px;
+        order: 3; /* 3. Barra de progreso */
+    }   
+
+    .controles {
+        width: 100%;
+        margin-top: 20px;
+        order: 4; /* 4. Controles de reproducción */
+    }
+
+    /* Lista ocupa todo el ancho abajo */
+    .lista {
+        width: 100%;
+        text-align: center;
+        order: 2; /* ¡Pasa abajo del reproductor! */
+        background: #36294a;
+        padding: 20px;
+        border-radius: 20px;
+    }
+    
+    .lista li {
+        font-size: 16px;
+        padding: 12px;
+    }   
+    
+    /* Corrección del selector del botón en móvil */
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+    }
+}
